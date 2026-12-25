@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Government Tenders Monitor (CCGP Bilingual API &amp; Remote MCP Server)</title>
+  <meta name="description" content="Bilingual CN+EN China government procurement (CCGP) alternative-data API &amp; Streamable HTTP MCP server. Track Chinese AI compute, hospital medical equipment, solar &amp; state capex budgets in CNY/USD.">
+  <style>
+    :root {
+      --bg: #0b0f17; --card: #131b29; --text: #e8eef7; --muted: #93a4bd;
+      --border: #25334a; --accent: #38bdf8; --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+      max-width: 920px; margin: 0 auto; padding: 48px 20px 68px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem;
+      background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 2rem; line-height: 1.25; margin-bottom: 12px; }
+    h2 { font-size: 1.3rem; margin: 32px 0 12px; }
+    p { color: var(--muted); margin-bottom: 14px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 28px; align-items: center; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      background: var(--accent); color: #051320; text-decoration: none !important;
+    }
+    .btn-sec {
+      display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+      background: var(--card); color: var(--text); border: 1px solid var(--border); text-decoration: none !important;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.9rem; margin-bottom: 0; }
+    pre {
+      background: #070a10; border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; overflow-x: auto; font-size: 0.85rem; color: #dbeafe; margin: 12px 0 20px;
+    }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="pill">Alternative Data · OSINT · Streamable HTTP MCP · Pay-Per-Event</div>
+  <h1>China Government Tenders Monitor (CCGP Bilingual API &amp; MCP Server)</h1>
+  <p>
+    Normalized bilingual (English + Chinese) public procurement notices from China's central and 34 provincial CCGP portals —
+    with numeric <strong>CNY &amp; USD budgets</strong>, English agency/sector classification, stateless <code>sinceHours</code> / <code>since</code> incremental alerts,
+    zero PII, and zero overseas <code>HTTP 403</code> geo-block maintenance.
+  </p>
+
+  <div class="cta-row">
+    <a class="btn" href="https://apify.com/penryrix/china-tenders-monitor">Run on Apify Store ($3.50–$5/1k) →</a>
+    <a class="btn-sec" href="https://github.com/Penrix/china-tenders-api">Open-Source Docs &amp; 10-Item Sample →</a>
+    <a href="https://glama.ai/mcp/connectors/io.github.Penrix/china-tenders-monitor">
+      <img alt="China Government Tenders Monitor MCP connector" src="https://glama.ai/mcp/connectors/io.github.Penrix/china-tenders-monitor/badges/score.svg" height="28">
+    </a>
+  </div>
+
+  <h2>Who Uses This Feed?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Macro Alt-Data &amp; OSINT Researchers</h3>
+      <p>Quantify real Chinese fiscal &amp; SOE/university capex across AI compute clusters, GPUs, semiconductors, tier-3 hospital medical equipment, and grid storage.</p>
+    </div>
+    <div class="card">
+      <h3>2. Multinational BD &amp; Distributor Intel</h3>
+      <p>Track contract awards, winning domestic distributors, hospital/lab expansion budgets, and regional procurement velocity across all 34 provinces in English.</p>
+    </div>
+    <div class="card">
+      <h3>3. AI Agents, Claude MCP &amp; n8n Builders</h3>
+      <p>Connect directly over Streamable HTTP MCP or schedule stateless 24h incremental alerts into Slack, Notion, or Google Sheets with zero scraper upkeep.</p>
+    </div>
+  </div>
+
+  <h2>Connect via Remote MCP (Streamable HTTP)</h2>
+  <p>Endpoint: <code>https://mcp.apify.com/?actors=penryrix/china-tenders-monitor</code> (supports MCP OAuth 2.1 or <code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code>).</p>
+  <pre>{
+  "mcpServers": {
+    "china-tenders": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?actors=penryrix/china-tenders-monitor",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</pre>
+
+  <footer>
+    <p><a href="https://penrix.github.io/">← Back to Penrix Data &amp; Developer Hub</a> · Registered in Official MCP Registry as <code>io.github.Penrix/china-tenders-monitor</code> · <a href="https://glama.ai/mcp/connectors/io.github.Penrix/china-tenders-monitor">Glama MCP Connector</a></p>
+  </footer>
+</body>
+</html>
